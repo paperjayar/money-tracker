@@ -146,7 +146,6 @@ export function BankForm({ mode, initialBank, onSubmit, onDelete }: BankFormProp
 
     try {
       await onSubmit({
-        id: "ignored",
         name: name.trim(),
         value: Number.isFinite(numericValue) ? numericValue : 0,
         visible,
@@ -156,6 +155,7 @@ export function BankForm({ mode, initialBank, onSubmit, onDelete }: BankFormProp
         dailyDecreases: dailyDecreases.filter((v) => Number.isFinite(v.amount)),
         monthlyIncreases: monthlyIncreases.filter((v) => Number.isFinite(v.amount)),
         monthlyDecreases: monthlyDecreases.filter((v) => Number.isFinite(v.amount)),
+        startedAt: initialBank?.startedAt ?? new Date().toISOString().slice(0, 10),
       });
 
       setFeedback({
